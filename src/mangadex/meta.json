@@ -2,7 +2,7 @@
   "id": "mangadex",
   "name": "MangaDex",
   "icon": "https://mangadex.org/pwa/icons/icon-180.png",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Browse and read manga from MangaDex with localized titles, descriptions, and chapter languages.",
   "localizations": {
     "zh-Hans": {
@@ -50,7 +50,9 @@
       "name": "Image quality",
       "type": "select",
       "defaultValue": "original",
-      "options": ["original", "data-saver"]
+      "choices": {
+        "values": ["original", "data-saver"]
+      }
     },
     {
       "key": "includeMature",
