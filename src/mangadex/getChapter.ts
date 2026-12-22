@@ -1,11 +1,11 @@
-import type { Chapter, DetailedManga } from "../utils/models.ts";
+import type { Chapter, ChapterImage, DetailedManga } from "../utils/models.ts";
 import type { AtHomeResponse } from "./types.ts";
 import { apiGet, configValue } from "./utils.ts";
 
 async function getChapter(
   _manga: DetailedManga,
   chapter: Chapter,
-): Promise<string[]> {
+): Promise<ChapterImage[]> {
   const result = await apiGet<AtHomeResponse>(
     `/at-home/server/${encodeURIComponent(chapter.id)}`,
     new URLSearchParams({ forcePort443: "true" }),
@@ -26,9 +26,9 @@ async function getChapter(
 
   const baseUrl = result.baseUrl.replace(/\/+$/, "");
 
-  return files.map(
-    (file) => `${baseUrl}/${quality}/${result.chapter.hash}/${file}`,
-  );
+  return files.map((file) => ({
+    url: `${baseUrl}/${quality}/${result.chapter.hash}/${file}`,
+  }));
 }
 
 export default getChapter;

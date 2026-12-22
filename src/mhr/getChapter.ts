@@ -1,10 +1,10 @@
-import { Chapter, DetailedManga } from "../utils/models.ts";
+import type { Chapter, ChapterImage, DetailedManga } from "../utils/models.ts";
 import { BASE_URL, get } from "./utils.ts";
 
 async function getChapter(
   manga: DetailedManga,
-  chapter: Chapter
-): Promise<string[]> {
+  chapter: Chapter,
+): Promise<ChapterImage[]> {
   const params: Record<string, string> = {
     mangaSectionId: chapter.id!,
     mangaId: manga.id,
@@ -22,9 +22,9 @@ async function getChapter(
   const host = json.response.hostList[0];
   const query = json.response.query;
 
-  return json.response.mangaSectionImages.map(
-    (item: string) => `${host}${item}${query}`
-  );
+  return json.response.mangaSectionImages.map((item: string) => ({
+    url: `${host}${item}${query}`,
+  }));
 }
 
 export default getChapter;

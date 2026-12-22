@@ -49,6 +49,14 @@ interface Chapter {
   localizations?: Record<string, ChapterLocalization>;
 }
 
+interface ChapterImage {
+  /** Absolute URL for the page image. */
+  url: string;
+  /** Stable ID unique within the plugin. Mankai uses the URL if omitted. */
+  id?: string;
+  meta?: string;
+}
+
 interface ChapterGroup {
   id?: string;
   title: string;
@@ -103,6 +111,7 @@ export { Genre, ReadingDirection, Status };
 export type {
   Chapter,
   ChapterGroup,
+  ChapterImage,
   ChapterLocalization,
   DetailedManga,
   DetailedMangaLocalization,
