@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "dev": "bun --watch src/main.ts",
-    "build": "bun run build.ts"
+    "create": "bun run script/create.ts",
+    "build": "bun run script/build.ts",
+    "test": "bun run script/test.ts"
   },
   "dependencies": {
     "js-md5": "^0.8.3",
@@ -12,6 +14,7 @@
   "devDependencies": {
     "@types/bun": "^1.4.2",
     "@types/node": "^26.5.0",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1"
   }
 }

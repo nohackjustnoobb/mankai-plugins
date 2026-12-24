@@ -28,14 +28,26 @@ const builtPlugins: {
 }[] = [];
 
 for (const dirEntry of readdirSync(srcDir, { withFileTypes: true })) {
-  if (!dirEntry.isDirectory() || dirEntry.name === "utils") continue;
-
+  if (
+    !dirEntry.isDirectory() ||
+    dirEntry.name === "utils" ||
+    dirEntry.name.startsWith(".")
+  )
+    continue;
   const folder = `${srcDir}/${dirEntry.name}`;
+  const metaPath = `${folder}/meta.json`;
+  const meta = JSON.parse(readFileSync(metaPath, "utf8"));
+  const id = meta.id;
+  if (typeof id === "string" && id.startsWith(".")) continue;
+
   const outFolder = `${distDir}/${dirEntry.name}`;
   mkdirSync(outFolder, { recursive: true });
-
   const entryPoints = [
     "isOnline.ts",
+    "loginBasic.ts",
+    "loginWeb.ts",
+    "isLoggedIn.ts",
+    "logout.ts",
     "getSuggestion.ts",
     "search.ts",
     "getList.ts",
@@ -47,7 +59,6 @@ for (const dirEntry of readdirSync(srcDir, { withFileTypes: true })) {
   ]
     .map((f) => `${folder}/${f}`)
     .filter(existsSync);
-
   for (const entryPoint of entryPoints) {
     await build({
       entryPoints: [entryPoint],
@@ -59,22 +70,15 @@ for (const dirEntry of readdirSync(srcDir, { withFileTypes: true })) {
       entryNames: "[name]",
     });
   }
-
   console.log(`✅ Bundle created for ${dirEntry.name}`);
-
-  const metaPath = `${folder}/meta.json`;
-  const meta = JSON.parse(readFileSync(metaPath, "utf8"));
-  const id = meta.id;
 
   const markdownFiles = readdirSync(folder, { withFileTypes: true }).filter(
     (file) => file.isFile() && extname(file.name).toLowerCase() === ".md",
   );
-
   for (const file of markdownFiles) {
     copyFileSync(join(folder, file.name), join(outFolder, file.name));
     console.log(`✅ ${file.name} copied to ${outFolder}`);
   }
-
   const readme = markdownFiles.find(
     (file) => file.name.toLowerCase() === "readme.md",
   );
@@ -103,7 +107,6 @@ for (const dirEntry of readdirSync(srcDir, { withFileTypes: true })) {
 
   writeFileSync(`${outFolder}/${id}.json`, JSON.stringify(meta, null, 2));
   console.log(`✅ ${id}.json created in ${outFolder}\n`);
-
   builtPlugins.push({
     id,
     name: meta.name ?? id,
@@ -118,23 +121,18 @@ if (repo && branch) {
   console.log(`Create README.md for ${repo} on branch ${branch}`);
   let readmeContent =
     "# Built Plugins\n\n> This branch is auto-generated. Do not edit.\n\n";
-
   for (const plugin of builtPlugins) {
     const url = `https://raw.githubusercontent.com/${repo}/${branch}/${plugin.path}`;
     readmeContent += `### ${plugin.name} v${plugin.version}\n`;
-
     if (plugin.description) {
       readmeContent += `${plugin.description}\n\n`;
     }
-
     if (plugin.readmePath) {
       const readmeUrl = `https://github.com/${repo}/blob/${branch}/${plugin.readmePath}`;
       readmeContent += `[Documentation](${readmeUrl})\n\n`;
     }
-
     readmeContent += `\`\`\`\n${url}\n\`\`\`\n\n`;
   }
-
   writeFileSync(`${distDir}/README.md`, readmeContent);
   console.log(`✅ README.md created in ${distDir}`);
 } else {
