@@ -71,6 +71,7 @@ interface MangaLocalization {
   cover?: string;
   status?: Status;
   latestChapter?: Chapter;
+  authors?: string[];
   meta?: string;
 }
 
@@ -110,9 +111,7 @@ interface DetailedMangaLocalization extends MangaLocalization {
   readingDirection?: ReadingDirection;
   description?: string;
   updatedAt?: number; // millisecond since epoch
-  authors?: string[];
-  genres?: Genre[];
-  customGenres?: string[];
+  genres?: string[];
   remarks?: string;
 }
 

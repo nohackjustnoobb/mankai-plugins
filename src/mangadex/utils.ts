@@ -190,7 +190,7 @@ function mangaParams(
     limit: String(LIMIT),
     offset: String(pageOffset(page)),
   });
-  addArray(params, "includes", ["cover_art"]);
+  addArray(params, "includes", ["cover_art", "author", "artist"]);
   addArray(params, "availableTranslatedLanguage", getLanguages());
   addArray(
     params,
@@ -219,7 +219,7 @@ async function getMangaMetadata(mangaIds: string[]): Promise<MangaData[]> {
   for (let offset = 0; offset < ids.length; offset += 100) {
     const params = new URLSearchParams({ limit: "100" });
     addArray(params, "ids", ids.slice(offset, offset + 100));
-    addArray(params, "includes", ["cover_art"]);
+    addArray(params, "includes", ["cover_art", "author", "artist"]);
     addArray(params, "contentRating", CONTENT_RATINGS);
 
     const result = await apiGet<Collection<MangaData>>("/manga", params);
@@ -233,9 +233,20 @@ async function getMangaMetadata(mangaIds: string[]): Promise<MangaData[]> {
   });
 }
 
+function toAuthors(data: MangaData): string[] {
+  return [
+    ...new Set(
+      data.relationships
+        .filter((rel) => rel.type === "author" || rel.type === "artist")
+        .flatMap((rel) => (rel.attributes?.name ? [rel.attributes.name] : [])),
+    ),
+  ];
+}
+
 function toManga(data: MangaData): Manga {
   const fileName = data.relationships.find((rel) => rel.type === "cover_art")
     ?.attributes?.fileName;
+  const authors = toAuthors(data);
 
   return {
     id: data.id,
@@ -251,6 +262,7 @@ function toManga(data: MangaData): Manga {
     status: ["completed", "cancelled"].includes(data.attributes.status)
       ? Status.Completed
       : Status.OnGoing,
+    authors: authors.length > 0 ? authors : undefined,
     latestChapter: data.attributes.latestUploadedChapter
       ? {
           id: data.attributes.latestUploadedChapter,
@@ -262,9 +274,14 @@ function toManga(data: MangaData): Manga {
   };
 }
 
-function toGenres(data: MangaData): Genre[] {
+function toGenres(data: MangaData, language?: string): string[] {
   const tags = new Set(data.attributes.tags?.map((tag) => tag.id));
-  const genres = Object.entries(GENRE_TAGS)
+  const mappedTags = new Set([
+    ...Object.values(GENRE_TAGS),
+    "07251805-a27e-4d59-b488-f0bfbec15168", // Thriller -> Suspense
+    "cdc58593-87dd-415e-bbc0-2ec27bf404cc", // Fantasy -> Magic
+  ]);
+  const genres: string[] = Object.entries(GENRE_TAGS)
     .filter(([, id]) => tags.has(id))
     .map(([genre]) => genre as Genre);
 
@@ -278,31 +295,19 @@ function toGenres(data: MangaData): Genre[] {
     genres.push(Genre.Mature);
   }
 
+  for (const tag of data.attributes.tags ?? []) {
+    if (mappedTags.has(tag.id)) continue;
+
+    const name = (
+      language
+        ? (localizedValues(tag.attributes.name)[language] ??
+          localizedText(tag.attributes.name))
+        : localizedText(tag.attributes.name)
+    )?.trim();
+    if (name) genres.push(name);
+  }
+
   return [...new Set(genres)];
-}
-
-function toCustomGenres(data: MangaData, language?: string): string[] {
-  const mappedTags = new Set([
-    ...Object.values(GENRE_TAGS),
-    "07251805-a27e-4d59-b488-f0bfbec15168", // Thriller -> Suspense
-    "cdc58593-87dd-415e-bbc0-2ec27bf404cc", // Fantasy -> Magic
-  ]);
-
-  return [
-    ...new Set(
-      (data.attributes.tags ?? []).flatMap((tag) => {
-        if (mappedTags.has(tag.id)) return [];
-
-        const name = (
-          language
-            ? (localizedValues(tag.attributes.name)[language] ??
-              localizedText(tag.attributes.name))
-            : localizedText(tag.attributes.name)
-        )?.trim();
-        return name ? [name] : [];
-      }),
-    ),
-  ];
 }
 
 function chapterParams(limit: number): URLSearchParams {
@@ -410,8 +415,8 @@ export {
   MAX_RESULTS,
   pageOffset,
   request,
+  toAuthors,
   toChapter,
-  toCustomGenres,
   toGenres,
   toManga,
 };

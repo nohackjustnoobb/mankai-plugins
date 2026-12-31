@@ -9,8 +9,8 @@ import {
   languageKey,
   localizedText,
   localizedValues,
+  toAuthors,
   toChapter,
-  toCustomGenres,
   toGenres,
   toManga,
 } from "./utils.ts";
@@ -95,17 +95,8 @@ async function getDetailedManga(mangaId: string): Promise<DetailedManga> {
         : ReadingDirection.LeftToRight,
     description: localizedText(data.attributes.description),
     updatedAt: updatedAt || undefined,
-    authors: [
-      ...new Set(
-        data.relationships
-          .filter((rel) => rel.type === "author" || rel.type === "artist")
-          .flatMap((rel) =>
-            rel.attributes?.name ? [rel.attributes.name] : [],
-          ),
-      ),
-    ],
+    authors: toAuthors(data),
     genres: toGenres(data),
-    customGenres: toCustomGenres(data),
     latestChapter: latestEnglish ? toChapter(latestEnglish) : undefined,
     localizations: Object.fromEntries(
       [...languages].map((language) => {
@@ -115,7 +106,7 @@ async function getDetailedManga(mangaId: string): Promise<DetailedManga> {
           {
             title: titles[language],
             description: descriptions[language],
-            customGenres: toCustomGenres(data, language),
+            genres: toGenres(data, language),
             latestChapter: latest ? toChapter(latest) : undefined,
           },
         ];

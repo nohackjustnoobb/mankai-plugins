@@ -204,6 +204,9 @@ async function toDetailedManga(data: any): Promise<DetailedManga> {
   )
     .map((theme: string) => theme.trim())
     .filter(Boolean);
+  const mappedGenres = Object.entries(GENRES_MAP)
+    .filter(([key]) => themes.includes(key))
+    .map(([, genre]) => genre);
   const customGenres = await Promise.all(
     themes
       .filter((theme) => !Object.hasOwn(GENRES_MAP, theme))
@@ -222,10 +225,7 @@ async function toDetailedManga(data: any): Promise<DetailedManga> {
     description: await s2t(data.mangaIntro),
     updatedAt,
     authors: data.mangaAuthors,
-    genres: Object.entries(GENRES_MAP)
-      .filter(([key]) => themes.includes(key))
-      .map(([, genre]) => genre),
-    customGenres: [...new Set(customGenres)],
+    genres: [...new Set([...mappedGenres, ...customGenres])],
     chapters,
   };
 }
