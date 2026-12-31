@@ -1,12 +1,12 @@
 import type {
-  MangaUpdate,
   MangaUpdateRequest,
+  MangaUpdateResponse,
 } from "../utils/models.ts";
 import { getMangaMetadata, toManga } from "./utils.ts";
 
 async function getMangaUpdates(
   mangas: MangaUpdateRequest[],
-): Promise<MangaUpdate[]> {
+): Promise<MangaUpdateResponse[]> {
   const metadata = new Map(
     (await getMangaMetadata(mangas.map((manga) => manga.id))).map((data) => [
       data.id,
@@ -20,10 +20,11 @@ async function getMangaUpdates(
     return data
       ? [
           {
-            ...data,
+            id: manga.id,
             updates:
               data.latestChapter !== undefined &&
               data.latestChapter.id !== manga.latestChapter.id,
+            manga: data,
           },
         ]
       : [];

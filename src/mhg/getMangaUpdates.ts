@@ -1,9 +1,9 @@
-import { MangaUpdate, MangaUpdateRequest } from "../utils/models.ts";
+import { MangaUpdateRequest, MangaUpdateResponse } from "../utils/models.ts";
 import { normalizeLatestTitle, parseUpdateFeed, requestHtml } from "./utils.ts";
 
 async function getMangaUpdates(
   mangas: MangaUpdateRequest[],
-): Promise<MangaUpdate[]> {
+): Promise<MangaUpdateResponse[]> {
   if (mangas.length === 0) return [];
 
   const revisions = parseUpdateFeed(await requestHtml("/update/d30.html"));

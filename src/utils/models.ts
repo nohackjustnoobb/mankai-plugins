@@ -80,13 +80,29 @@ interface Manga extends MangaLocalization {
   localizations?: Record<string, MangaLocalization>;
 }
 
+interface MangaUpdateProgressRequest {
+  chapterId: string;
+  chapterTitle?: string;
+  chapterIndex: number;
+  chapterCount: number;
+}
+
 interface MangaUpdateRequest {
   id: string;
   latestChapter: Chapter;
+  progress?: MangaUpdateProgressRequest;
 }
 
-interface MangaUpdate extends Manga {
+interface MangaUpdateProgressResponse {
+  chapterIndex?: number;
+  chapterCount?: number;
+}
+
+interface MangaUpdateResponse {
+  id: string;
   updates: boolean;
+  manga?: Manga;
+  progress?: MangaUpdateProgressResponse;
 }
 
 interface DetailedMangaLocalization extends MangaLocalization {
@@ -118,8 +134,10 @@ export type {
   GenreFilter,
   Manga,
   MangaLocalization,
-  MangaUpdate,
+  MangaUpdateProgressRequest,
+  MangaUpdateProgressResponse,
   MangaUpdateRequest,
+  MangaUpdateResponse,
   SortBy,
   StatusFilter,
 };
