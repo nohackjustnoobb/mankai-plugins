@@ -9,7 +9,7 @@
 https://raw.githubusercontent.com/nohackjustnoobb/mankai-plugins/static/mhr/mhr.json
 ```
 
-### MangaDex v1.0.6
+### MangaDex v1.0.7
 Browse and read manga from MangaDex with localized titles, descriptions, and chapter languages.
 
 [Documentation](https://github.com/nohackjustnoobb/mankai-plugins/blob/static/mangadex/README.md)
