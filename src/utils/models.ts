@@ -20,21 +20,44 @@ enum Genre {
   Otokonoko = "otokonoko",
 }
 
-type GenreFilter = Genre | "custom";
-
 enum Status {
   Unknown = 0,
   OnGoing = 1,
   Completed = 2,
 }
 
-type StatusFilter = Status.OnGoing | Status.Completed;
-type SortBy = "updateTime" | "popularity" | "custom";
-
 enum ReadingDirection {
   LeftToRight = 1,
   RightToLeft = 2,
   Vertical = 3,
+}
+
+interface FilterRangeValue {
+  min?: number;
+  max?: number;
+}
+
+interface FilterSortValue {
+  value: string;
+  ascending?: boolean;
+}
+
+type FilterValueType =
+  | number
+  | boolean
+  | string
+  | string[]
+  | FilterRangeValue
+  | FilterSortValue;
+
+interface FilterValue {
+  key: string;
+  value: FilterValueType;
+}
+
+interface ImageProxyRequest {
+  url: string;
+  headers: Record<string, string>;
 }
 
 interface ChapterLocalization {
@@ -84,6 +107,7 @@ interface Manga extends MangaLocalization {
 interface MangaUpdateProgressRequest {
   chapterId: string;
   chapterTitle?: string;
+  /** 0-based chapter index. */
   chapterIndex: number;
   chapterCount: number;
 }
@@ -102,7 +126,9 @@ interface MangaUpdateProgressResponse {
 interface MangaUpdateResponse {
   id: string;
   updates: boolean;
+  /** Optional metadata patch, non-null properties update the local snapshot. */
   manga?: Manga;
+  /** Updates chapterIndex or chapterCount on existing local reading progress. */
   progress?: MangaUpdateProgressResponse;
 }
 
@@ -111,7 +137,8 @@ interface DetailedMangaLocalization extends MangaLocalization {
   readingDirection?: ReadingDirection;
   description?: string;
   updatedAt?: number; // millisecond since epoch
-  genres?: string[];
+  /** Built-in Genre values or custom genre labels. */
+  genres?: (Genre | (string & {}))[];
   remarks?: string;
 }
 
@@ -122,6 +149,17 @@ interface DetailedManga extends Manga, DetailedMangaLocalization {
   localizations?: Record<string, DetailedMangaLocalization>;
 }
 
+interface LoginCookie {
+  name: string;
+  value: string;
+  domain: string;
+  path: string;
+  secure: boolean;
+  httpOnly: boolean;
+  /** Expiration time in Unix seconds. Omitted for session cookies. */
+  expires?: number;
+}
+
 export { Genre, ReadingDirection, Status };
 export type {
   Chapter,
@@ -130,13 +168,16 @@ export type {
   ChapterLocalization,
   DetailedManga,
   DetailedMangaLocalization,
-  GenreFilter,
+  FilterRangeValue,
+  FilterSortValue,
+  FilterValue,
+  FilterValueType,
+  ImageProxyRequest,
+  LoginCookie,
   Manga,
   MangaLocalization,
   MangaUpdateProgressRequest,
   MangaUpdateProgressResponse,
   MangaUpdateRequest,
   MangaUpdateResponse,
-  SortBy,
-  StatusFilter,
 };

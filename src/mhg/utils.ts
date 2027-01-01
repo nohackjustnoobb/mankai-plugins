@@ -132,11 +132,11 @@ function parseChapterMarkup(
     const heading = text(headings[index]);
     let groupTitle = heading || `Group ${String(index + 1)}`;
     if (heading.includes("單話") || heading.includes("单话")) {
-      groupTitle = "series";
+      groupTitle = "l10n:series";
     } else if (heading.includes("單行本") || heading.includes("单行本")) {
-      groupTitle = "volume";
+      groupTitle = "l10n:volume";
     } else if (heading.includes("番外篇")) {
-      groupTitle = "extra";
+      groupTitle = "l10n:extra";
     }
 
     let chapters = groupsByTitle.get(groupTitle);

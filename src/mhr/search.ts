@@ -1,21 +1,11 @@
-import type {
-  GenreFilter,
-  Manga,
-  SortBy,
-  StatusFilter,
-} from "../utils/models.ts";
+import type { FilterValue, Manga } from "../utils/models.ts";
 import getMangas from "./getMangas.ts";
 import { BASE_URL, get, LIMIT } from "./utils.ts";
 
 async function search(
   query: string,
-  page: number,
-  _genre: GenreFilter | null = null,
-  _status: StatusFilter | null = null,
-  _isAuthor: boolean = false,
-  _customGenre: string | null = null,
-  _sortBy: SortBy | null = null,
-  _customSort: string | null = null,
+  page: number = 1,
+  _filters: FilterValue[] = [],
 ): Promise<Manga[]> {
   const params: Record<string, string> = {
     keywords: await t2s(query),

@@ -1,26 +1,30 @@
 import { Status } from "../utils/models.ts";
-import type {
-  GenreFilter,
-  Manga,
-  SortBy,
-  StatusFilter,
-} from "../utils/models.ts";
+import type { FilterValue, Genre, Manga } from "../utils/models.ts";
 import { BASE_URL, genreId, get, LIMIT, toManga } from "./utils.ts";
 
 async function getList(
   page: number = 1,
-  genre: GenreFilter | null = null,
-  status: StatusFilter | null = null,
-  _customGenre: string | null = null,
-  _sortBy: SortBy | null = null,
-  _customSort: string | null = null,
+  filters: FilterValue[] = [],
 ): Promise<Manga[]> {
-  const categoryId = genre === null || genre === "custom" ? 0 : (genreId[genre] ?? 0);
+  const genreValue = filters.find((f) => f.key === "genre")?.value;
+  const statusValue = filters.find((f) => f.key === "status")?.value;
+
+  const categoryId =
+    typeof genreValue === "string" && Object.hasOwn(genreId, genreValue)
+      ? genreId[genreValue as Genre]
+      : 0;
+  const status =
+    statusValue === "ongoing"
+      ? Status.OnGoing
+      : statusValue === "completed"
+        ? Status.Completed
+        : Status.Unknown;
+
   const params: Record<string, string> = {
     subCategoryType: "0",
     subCategoryId: categoryId.toString(),
     start: ((page - 1) * LIMIT).toString(),
-    status: (status ?? Status.Unknown).toString(),
+    status: status.toString(),
     limit: LIMIT.toString(),
     sort: "0",
   };

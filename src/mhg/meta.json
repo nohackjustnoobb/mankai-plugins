@@ -1,39 +1,88 @@
 {
+  "$schema": "https://mankai.app/js-plugin.schema.json",
   "id": "mhg",
   "name": "漫畫櫃",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "漫畫櫃插件",
+  "localizations": {
+    "zh-Hans": {
+      "name": "漫画柜",
+      "description": "漫画柜插件"
+    },
+    "en": {
+      "name": "Manhuagui",
+      "description": "Manhuagui plugin"
+    }
+  },
+  "homePage": "https://tw.manhuagui.com",
   "getImageHeaders": {
     "Referer": "https://tw.manhuagui.com",
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36"
   },
-  "availableGenres": [
-    "action",
-    "romance",
-    "yuri",
-    "boysLove",
-    "schoolLife",
-    "adventure",
-    "harem",
-    "speculativeFiction",
-    "war",
-    "suspense",
-    "comedy",
-    "magic",
-    "horror",
-    "historical",
-    "sports",
-    "mecha",
-    "otokonoko"
+  "listFilters": [
+    {
+      "key": "genre",
+      "name": "l10n:genre",
+      "type": "select",
+      "choices": {
+        "values": [
+          "action",
+          "romance",
+          "yuri",
+          "boysLove",
+          "schoolLife",
+          "adventure",
+          "harem",
+          "speculativeFiction",
+          "war",
+          "suspense",
+          "comedy",
+          "magic",
+          "horror",
+          "historical",
+          "sports",
+          "mecha",
+          "otokonoko"
+        ],
+        "names": {
+          "action": "l10n:action",
+          "romance": "l10n:romance",
+          "yuri": "l10n:yuri",
+          "boysLove": "l10n:boysLove",
+          "schoolLife": "l10n:schoolLife",
+          "adventure": "l10n:adventure",
+          "harem": "l10n:harem",
+          "speculativeFiction": "l10n:speculativeFiction",
+          "war": "l10n:war",
+          "suspense": "l10n:suspense",
+          "comedy": "l10n:comedy",
+          "magic": "l10n:magic",
+          "horror": "l10n:horror",
+          "historical": "l10n:historical",
+          "sports": "l10n:sports",
+          "mecha": "l10n:mecha",
+          "otokonoko": "l10n:otokonoko"
+        }
+      }
+    },
+    {
+      "key": "status",
+      "name": "l10n:status",
+      "type": "select",
+      "choices": {
+        "values": ["ongoing", "completed"],
+        "names": {
+          "ongoing": "l10n:onGoing",
+          "completed": "l10n:completed"
+        }
+      }
+    }
   ],
   "configs": [],
   "capabilities": [
     "onlineCheck",
     "list",
-    "listByGenre",
-    "listByStatus",
     "search",
-    "searchByAuthor",
     "mangaDetails",
     "mangaUpdates",
     "chapter",

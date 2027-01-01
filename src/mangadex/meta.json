@@ -1,8 +1,10 @@
 {
+  "$schema": "https://mankai.app/js-plugin.schema.json",
   "id": "mangadex",
   "name": "MangaDex",
   "icon": "https://mangadex.org/pwa/icons/icon-180.png",
-  "version": "1.0.8",
+  "homePage": "https://mangadex.org",
+  "version": "1.0.9",
   "description": "Browse and read manga from MangaDex with localized titles, descriptions, and chapter languages.",
   "localizations": {
     "zh-Hans": {
@@ -16,26 +18,137 @@
     }
   },
   "getImageHeaders": {},
-  "availableGenres": [
-    "action",
-    "romance",
-    "yuri",
-    "boysLove",
-    "schoolLife",
-    "adventure",
-    "harem",
-    "speculativeFiction",
-    "war",
-    "suspense",
-    "fanFiction",
-    "comedy",
-    "magic",
-    "horror",
-    "historical",
-    "sports",
-    "mature",
-    "mecha",
-    "otokonoko"
+  "listFilters": [
+    {
+      "key": "genre",
+      "name": "l10n:genre",
+      "type": "multiSelect",
+      "choices": {
+        "values": [
+          "action",
+          "romance",
+          "yuri",
+          "boysLove",
+          "schoolLife",
+          "adventure",
+          "harem",
+          "speculativeFiction",
+          "war",
+          "suspense",
+          "fanFiction",
+          "comedy",
+          "magic",
+          "horror",
+          "historical",
+          "sports",
+          "mature",
+          "mecha",
+          "otokonoko"
+        ],
+        "names": {
+          "action": "l10n:action",
+          "romance": "l10n:romance",
+          "yuri": "l10n:yuri",
+          "boysLove": "l10n:boysLove",
+          "schoolLife": "l10n:schoolLife",
+          "adventure": "l10n:adventure",
+          "harem": "l10n:harem",
+          "speculativeFiction": "l10n:speculativeFiction",
+          "war": "l10n:war",
+          "suspense": "l10n:suspense",
+          "fanFiction": "l10n:fanFiction",
+          "comedy": "l10n:comedy",
+          "magic": "l10n:magic",
+          "horror": "l10n:horror",
+          "historical": "l10n:historical",
+          "sports": "l10n:sports",
+          "mature": "l10n:mature",
+          "mecha": "l10n:mecha",
+          "otokonoko": "l10n:otokonoko"
+        }
+      }
+    },
+    {
+      "key": "status",
+      "name": "l10n:status",
+      "type": "select",
+      "choices": {
+        "values": ["ongoing", "completed"],
+        "names": {
+          "ongoing": "l10n:onGoing",
+          "completed": "l10n:completed"
+        }
+      }
+    }
+  ],
+  "searchFilters": [
+    {
+      "key": "author",
+      "name": "l10n:searchByAuthor",
+      "type": "boolean",
+      "defaultValue": false
+    },
+    {
+      "key": "genre",
+      "name": "l10n:genre",
+      "type": "multiSelect",
+      "choices": {
+        "values": [
+          "action",
+          "romance",
+          "yuri",
+          "boysLove",
+          "schoolLife",
+          "adventure",
+          "harem",
+          "speculativeFiction",
+          "war",
+          "suspense",
+          "fanFiction",
+          "comedy",
+          "magic",
+          "horror",
+          "historical",
+          "sports",
+          "mature",
+          "mecha",
+          "otokonoko"
+        ],
+        "names": {
+          "action": "l10n:action",
+          "romance": "l10n:romance",
+          "yuri": "l10n:yuri",
+          "boysLove": "l10n:boysLove",
+          "schoolLife": "l10n:schoolLife",
+          "adventure": "l10n:adventure",
+          "harem": "l10n:harem",
+          "speculativeFiction": "l10n:speculativeFiction",
+          "war": "l10n:war",
+          "suspense": "l10n:suspense",
+          "fanFiction": "l10n:fanFiction",
+          "comedy": "l10n:comedy",
+          "magic": "l10n:magic",
+          "horror": "l10n:horror",
+          "historical": "l10n:historical",
+          "sports": "l10n:sports",
+          "mature": "l10n:mature",
+          "mecha": "l10n:mecha",
+          "otokonoko": "l10n:otokonoko"
+        }
+      }
+    },
+    {
+      "key": "status",
+      "name": "l10n:status",
+      "type": "select",
+      "choices": {
+        "values": ["ongoing", "completed"],
+        "names": {
+          "ongoing": "l10n:onGoing",
+          "completed": "l10n:completed"
+        }
+      }
+    }
   ],
   "configs": [
     {
@@ -43,7 +156,21 @@
       "name": "Browsing languages",
       "description": "Comma-separated MangaDex language codes for browsing and search (e.g. en,zh-hk). The source default is English. All readable chapter languages remain available in manga details. zh is Simplified Chinese, zh-hk is Traditional Chinese.",
       "type": "text",
-      "defaultValue": "en"
+      "defaultValue": "en",
+      "localizations": {
+        "zh-Hans": {
+          "name": "浏览语言",
+          "description": "用于浏览和搜索的 MangaDex 语言代码，以逗号分隔（例如 en,zh-hk）。默认为英语。所有可读章节语言仍会在漫画详情中提供。zh 为简体中文，zh-hk 为繁体中文。"
+        },
+        "zh-Hant": {
+          "name": "瀏覽語言",
+          "description": "用於瀏覽和搜尋的 MangaDex 語言代碼，以逗號分隔（例如 en,zh-hk）。預設為英語。所有可讀章節語言仍會在漫畫詳情中提供。zh 為簡體中文，zh-hk 為繁體中文。"
+        },
+        "ja": {
+          "name": "閲覧言語",
+          "description": "閲覧・検索用の MangaDex 言語コードをカンマ区切りで指定します（例: en,ja）。デフォルトは英語です。漫画詳細では利用可能なすべての言語のチャプターが引き続き表示されます。"
+        }
+      }
     },
     {
       "key": "imageQuality",
@@ -51,7 +178,34 @@
       "type": "select",
       "defaultValue": "original",
       "choices": {
-        "values": ["original", "data-saver"]
+        "values": ["original", "data-saver"],
+        "names": {
+          "original": "Original",
+          "data-saver": "Data Saver"
+        }
+      },
+      "localizations": {
+        "zh-Hans": {
+          "name": "图片质量",
+          "choices": {
+            "original": "原图",
+            "data-saver": "省流量"
+          }
+        },
+        "zh-Hant": {
+          "name": "圖片品質",
+          "choices": {
+            "original": "原圖",
+            "data-saver": "節省流量"
+          }
+        },
+        "ja": {
+          "name": "画質",
+          "choices": {
+            "original": "オリジナル",
+            "data-saver": "データ節約"
+          }
+        }
       }
     },
     {
@@ -59,24 +213,37 @@
       "name": "Include mature titles",
       "description": "Include erotica and pornographic titles in browsing and search. The Mature genre explicitly searches those ratings.",
       "type": "boolean",
-      "defaultValue": false
+      "defaultValue": false,
+      "localizations": {
+        "zh-Hans": {
+          "name": "包含成人内容",
+          "description": "在浏览和搜索中包含成人和色情分级作品。选择“限制级”类型时会专门搜索这些分级。"
+        },
+        "zh-Hant": {
+          "name": "包含成人內容",
+          "description": "在瀏覽和搜尋中包含成人和色情分級作品。選擇「限制級」類型時會專門搜尋這些分級。"
+        },
+        "ja": {
+          "name": "成人向け作品を含める",
+          "description": "閲覧・検索にエロティカおよびアダルト作品を含めます。「アダルト」ジャンルを選択するとこれらのレーティングのみを検索します。"
+        }
+      }
     }
   ],
   "capabilities": [
     "onlineCheck",
     "suggestions",
     "list",
-    "listByGenre",
-    "listByStatus",
     "search",
-    "searchByGenre",
-    "searchByStatus",
-    "searchByAuthor",
     "mangaDetails",
     "batchMangas",
     "mangaUpdates",
     "chapter",
     "image"
   ],
-  "cooldown": { "default": 1600, "getImage": 100, "getImageConcurrency": 4 }
+  "cooldown": {
+    "default": 1600,
+    "getImage": 100,
+    "getImageConcurrency": 4
+  }
 }

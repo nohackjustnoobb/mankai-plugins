@@ -60,7 +60,7 @@ async function getDetailedManga(mangaId: string): Promise<DetailedManga> {
     if (!chapters.has(key)) {
       chapters.set(key, {
         id: key,
-        title: hasVolume ? `vol. ${volume}` : "chapters",
+        title: hasVolume ? `vol. ${volume}` : "l10n:chapters",
         language: language === "en" ? undefined : language,
         chapters: [],
       });

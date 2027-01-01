@@ -46,6 +46,7 @@ for (const dirEntry of readdirSync(srcDir, { withFileTypes: true })) {
     "isOnline.ts",
     "loginBasic.ts",
     "loginWeb.ts",
+    "loginOAuth.ts",
     "isLoggedIn.ts",
     "logout.ts",
     "getSuggestion.ts",

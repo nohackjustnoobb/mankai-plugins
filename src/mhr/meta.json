@@ -1,40 +1,89 @@
 {
+  "$schema": "https://mankai.app/js-plugin.schema.json",
   "id": "mhr",
   "name": "漫畫人",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "漫畫人插件",
+  "localizations": {
+    "zh-Hans": {
+      "name": "漫画人",
+      "description": "漫画人插件"
+    },
+    "en": {
+      "name": "Manhuaren",
+      "description": "Manhuaren plugin"
+    }
+  },
   "getImageHeaders": {
     "referer": "http://www.dm5.com/dm5api/"
   },
-  "availableGenres": [
-    "action",
-    "romance",
-    "yuri",
-    "boysLove",
-    "schoolLife",
-    "adventure",
-    "harem",
-    "speculativeFiction",
-    "war",
-    "suspense",
-    "fanFiction",
-    "comedy",
-    "magic",
-    "horror",
-    "historical",
-    "sports",
-    "mature",
-    "mecha"
+  "listFilters": [
+    {
+      "key": "genre",
+      "name": "l10n:genre",
+      "type": "select",
+      "choices": {
+        "values": [
+          "action",
+          "romance",
+          "yuri",
+          "boysLove",
+          "schoolLife",
+          "adventure",
+          "harem",
+          "speculativeFiction",
+          "war",
+          "suspense",
+          "fanFiction",
+          "comedy",
+          "magic",
+          "horror",
+          "historical",
+          "sports",
+          "mature",
+          "mecha"
+        ],
+        "names": {
+          "action": "l10n:action",
+          "romance": "l10n:romance",
+          "yuri": "l10n:yuri",
+          "boysLove": "l10n:boysLove",
+          "schoolLife": "l10n:schoolLife",
+          "adventure": "l10n:adventure",
+          "harem": "l10n:harem",
+          "speculativeFiction": "l10n:speculativeFiction",
+          "war": "l10n:war",
+          "suspense": "l10n:suspense",
+          "fanFiction": "l10n:fanFiction",
+          "comedy": "l10n:comedy",
+          "magic": "l10n:magic",
+          "horror": "l10n:horror",
+          "historical": "l10n:historical",
+          "sports": "l10n:sports",
+          "mature": "l10n:mature",
+          "mecha": "l10n:mecha"
+        }
+      }
+    },
+    {
+      "key": "status",
+      "name": "l10n:status",
+      "type": "select",
+      "choices": {
+        "values": ["ongoing", "completed"],
+        "names": {
+          "ongoing": "l10n:onGoing",
+          "completed": "l10n:completed"
+        }
+      }
+    }
   ],
   "configs": [],
   "capabilities": [
     "onlineCheck",
     "suggestions",
     "list",
-    "listByGenre",
-    "listByStatus",
     "search",
-    "searchByAuthor",
     "mangaDetails",
     "batchMangas",
     "chapter",

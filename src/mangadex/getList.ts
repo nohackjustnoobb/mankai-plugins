@@ -1,9 +1,4 @@
-import type {
-  GenreFilter,
-  Manga,
-  SortBy,
-  StatusFilter,
-} from "../utils/models.ts";
+import type { FilterValue, Manga } from "../utils/models.ts";
 import type { Collection, MangaData } from "./types.ts";
 import {
   apiGet,
@@ -16,15 +11,11 @@ import {
 
 async function getList(
   page: number = 1,
-  genre: GenreFilter | null = null,
-  status: StatusFilter | null = null,
-  _customGenre: string | null = null,
-  _sortBy: SortBy | null = null,
-  _customSort: string | null = null,
+  filters: FilterValue[] = [],
 ): Promise<Manga[]> {
   if (pageOffset(page) + LIMIT > MAX_RESULTS) return [];
 
-  const params = mangaParams(page, genre, status);
+  const params = mangaParams(page, filters);
   params.set("order[latestUploadedChapter]", "desc");
 
   const result = await apiGet<Collection<MangaData>>("/manga", params);

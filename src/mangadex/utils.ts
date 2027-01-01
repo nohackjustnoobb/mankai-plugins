@@ -1,11 +1,6 @@
 import "../utils/bridge.ts";
 import { Genre, Status } from "../utils/models.ts";
-import type {
-  Chapter,
-  GenreFilter,
-  Manga,
-  StatusFilter,
-} from "../utils/models.ts";
+import type { Chapter, FilterValue, Manga } from "../utils/models.ts";
 import type {
   ChapterData,
   Collection,
@@ -183,9 +178,16 @@ function pageOffset(page: number): number {
 
 function mangaParams(
   page: number,
-  genre: GenreFilter | null = null,
-  status: StatusFilter | null = null,
+  filters: FilterValue[] = [],
 ): URLSearchParams {
+  const genreValue = filters.find((f) => f.key === "genre")?.value;
+  const genres = Array.isArray(genreValue)
+    ? genreValue
+    : typeof genreValue === "string"
+      ? [genreValue]
+      : [];
+  const statusValue = filters.find((f) => f.key === "status")?.value;
+
   const params = new URLSearchParams({
     limit: String(LIMIT),
     offset: String(pageOffset(page)),
@@ -195,18 +197,25 @@ function mangaParams(
   addArray(
     params,
     "contentRating",
-    genre === Genre.Mature
+    genres.includes(Genre.Mature)
       ? ["erotica", "pornographic"]
       : configValue("includeMature") === true
         ? CONTENT_RATINGS
         : ["safe", "suggestive"],
   );
 
-  const tag = genre !== null && genre !== "custom" ? GENRE_TAGS[genre] : undefined;
-  if (tag) addArray(params, "includedTags", [tag]);
-  if (status === Status.OnGoing)
+  const tags = [
+    ...new Set(
+      genres.flatMap((genre) => {
+        const tag = GENRE_TAGS[genre as Genre];
+        return tag ? [tag] : [];
+      }),
+    ),
+  ];
+  if (tags.length > 0) addArray(params, "includedTags", tags);
+  if (statusValue === "ongoing")
     addArray(params, "status", ["ongoing", "hiatus"]);
-  if (status === Status.Completed)
+  if (statusValue === "completed")
     addArray(params, "status", ["completed", "cancelled"]);
 
   return params;
